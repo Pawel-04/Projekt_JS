@@ -1,0 +1,697 @@
+:root {
+    --primary: #158014;
+    --primary-dark: #10660e;
+    --secondary: #475569;
+    --accent: #96f0a2;
+    --active: #14532d;
+    --bg-light: #f8fafc;
+    --white: #ffffff;
+    --text-main: #0f172a;
+    --border: #e2e8f0;
+    --disabled-bg: #f1f5f9;
+    --disabled-text: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s;
+}
+
+/* --- UKŁAD STRONY (LAYOUT) --- */
+.layout-wrapper {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+}
+
+.content-area {
+    margin-left: 260px;
+    padding: 3rem 5rem;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.content-area #start {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--primary-dark);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: var(--secondary);
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+}
+
+/* --- SIDEBAR (Pasek boczny) --- */
+.sidebar {
+    width: 260px;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 2rem;
+    position: fixed;
+    height: 100%;
+    overflow-y: auto;
+    z-index: 1000;
+    transition: transform 0.3s ease-in-out;
+}
+
+.logo-small {
+    font-weight: 800;
+    font-size: 1.4rem;
+    margin-bottom: 2rem;
+    color: var(--primary);
+    line-height: 1.2;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin-bottom: 0.5rem;
+}
+
+.sidebar li.category-header {
+    margin-top: 25px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: var(--secondary);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 10px 15px;
+    border-radius: 8px;
+    color: var(--secondary);
+    font-weight: 500;
+}
+
+.sidebar a:hover,
+.sidebar a.active-link {
+    background: #e0f2fe;
+    color: var(--active);
+    font-weight: 700;
+}
+
+/*NAWIGACJA MOBILNA I RESPONSYWNOŚĆ */
+.nav-toggle,
+.nav-toggle-label {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+
+    /* 1. Obsługa Menu */
+    .nav-toggle-label {
+        display: flex;
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        height: 45px;
+        width: 45px;
+        background: var(--white);
+        border-radius: 50%;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        z-index: 2000;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .nav-toggle-label span,
+    .nav-toggle-label span::before,
+    .nav-toggle-label span::after {
+        display: block;
+        width: 24px;
+        height: 3px;
+        background: var(--primary);
+        position: relative;
+        border-radius: 3px;
+    }
+
+    .nav-toggle-label span::before {
+        content: '';
+        position: absolute;
+        top: -8px;
+    }
+
+    .nav-toggle-label span::after {
+        content: '';
+        position: absolute;
+        top: 8px;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+        box-shadow: 2px 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    #sidebar-toggle:checked~.layout-wrapper .sidebar {
+        transform: translateX(0);
+    }
+
+    #sidebar-toggle:checked~.layout-wrapper::after {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 900;
+    }
+
+    .content-area {
+        margin-left: 0;
+        padding: 5rem 1.5rem 2rem;
+    }
+
+    /*Obsługa Listy Wiązanej na telefonie */
+    .scroll-container {
+        flex-direction: column;
+        /* Ustawia elementy w pionie */
+        padding-top: 20px;
+        gap: 10px;
+    }
+
+    .node-arrow {
+        transform: rotate(90deg);
+        /* Obraca strzałkę w dół */
+        height: 40px;
+        margin-top: 0;
+    }
+
+    .node-wrapper {
+        position: static;
+        gap: 2px;
+        margin-top: 5px;
+    }
+
+    .node-label {
+        position: static;
+        margin-right: 10px;
+    }
+}
+
+/* --- KARTY (Strona główna) --- */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    cursor: pointer;
+}
+
+.card:not(.disabled):hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.card h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.card p {
+    font-size: 0.95rem;
+    color: var(--secondary);
+    flex-grow: 1;
+}
+
+.card.disabled {
+    background-color: var(--disabled-bg);
+    border-color: var(--border);
+    cursor: not-allowed;
+    position: relative;
+    overflow: hidden;
+}
+
+.card.disabled * {
+    color: var(--disabled-text);
+    filter: grayscale(100%);
+}
+
+.card.disabled::after {
+    content: 'WKRÓTCE';
+    position: absolute;
+    top: 20px;
+    right: -30px;
+    background: var(--disabled-text);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: bold;
+    padding: 5px 40px;
+    transform: rotate(45deg);
+}
+
+/* --- ELEMENTY TEKSTOWE (Teoria) --- */
+.theory-block {
+    margin-bottom: 3rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin: 2rem 0 1rem;
+    color: var(--primary-dark);
+    border-left: 5px solid var(--accent);
+    padding-left: 15px;
+}
+
+.theory-list {
+    margin-left: 20px;
+}
+
+.theory-list li {
+    margin-bottom: 10px;
+}
+
+.theory-list ul {
+    margin: 5px 0 0 20px;
+    list-style-type: circle;
+}
+
+.math {
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    color: #86198f;
+    font-weight: bold;
+}
+
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    margin-bottom: 2rem;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.styled-table th,
+.styled-table td {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.styled-table th {
+    background: #f8fafc;
+    font-weight: 700;
+}
+
+/* --- PRZYCISKI I INPUTY (Wspólne dla wszystkich algorytmów) --- */
+.controls-panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.control-input {
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 1rem;
+    width: 150px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.control-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(40, 120, 14, 0.1);
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-small {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    color: var(--white);
+    display: inline-block;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(40, 120, 14, 0.2);
+}
+
+.btn-secondary {
+    background-color: var(--secondary);
+}
+
+.btn-secondary:hover {
+    background-color: #334155;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(71, 85, 105, 0.2);
+}
+
+.btn-small {
+    padding: 8px 16px;
+    background-color: var(--bg-light);
+    border: 1px solid var(--border);
+    color: var(--secondary);
+}
+
+.btn-small:hover {
+    background-color: #fee2e2;
+    border-color: #ef4444;
+    color: #ef4444;
+}
+
+/* =========================================
+   WIZUALIZACJA 1: LISTA WIĄZANA
+   ========================================= */
+.scroll-container {
+    padding: 40px 30px 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow-x: auto;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.node-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.node-label {
+    position: absolute;
+    top: -25px;
+    width: 100%;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--secondary);
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.node-box {
+    display: flex;
+    border: 2px solid var(--primary);
+    border-radius: 6px;
+    background: white;
+    height: 50px;
+    overflow: hidden;
+}
+
+.node-val {
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    border-right: 1px solid var(--primary);
+}
+
+.node-ptr {
+    padding: 0 15px;
+    background: #e0f2fe;
+    display: flex;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--primary-dark);
+    font-family: monospace;
+}
+
+.node-arrow {
+    font-size: 1.5rem;
+    color: var(--secondary);
+    display: flex;
+    align-items: center;
+    height: 50px;
+    margin-top: -3px;
+}
+
+.node-null {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    border: 2px dashed #94a3b8;
+    border-radius: 6px;
+    color: #94a3b8;
+    font-weight: bold;
+}
+
+/* =========================================
+   WIZUALIZACJA 2: MERGE SORT
+   ========================================= */
+#merge-container {
+    min-height: 300px;
+    margin-top: 20px;
+    display: block; 
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 20px;
+}
+
+.level {
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+    display: flex;
+    width: fit-content; 
+    margin-left: auto;
+    margin-right: auto;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.group {
+    min-width: 55px;
+    padding: 10px;
+    background: white;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.group.sorted, .tree .node-circle.new-node {
+    background-color: var(--primary);
+    color: white;
+    border-color: var(--primary-dark);
+    box-shadow: 0 0 10px rgba(40, 120, 14, 0.4);
+}
+
+.group.active, .tree.node-circle.active {
+    background-color: #ffedd5;
+    border-color: #f97316;
+    color: #c2410c;
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(249, 115, 22, 0.3);
+}
+
+.animation-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.buttons-row {
+    display: flex;
+    gap: 15px;
+}
+
+.step-text {
+    font-weight: bold;
+    color: var(--secondary);
+    text-align: center;
+    min-height: 24px;
+    font-size: 1rem;
+    max-width: 80%;
+    line-height: 1.4;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================
+   WIZUALIZACJA 3: DRZEWO BST
+   ========================================= */
+
+/* Kontener główny drzewa */
+
+#tree-container {
+    min-height: 400px;
+    padding: 40px 20px;
+    text-align: center;
+    overflow-x: auto; 
+    overflow-y: hidden; /* Pionowo zazwyczaj nie trzeba */
+    white-space: nowrap;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.tree {
+    display: inline-block;
+    min-width: 100%;
+}
+
+/* Struktura UL/LI */
+.tree ul {
+    padding-top: 20px;
+    position: relative;
+    transition: all 0.5s;
+    display: flex;
+    justify-content: center;
+}
+
+.tree li {
+    float: left;
+    text-align: center;
+    list-style-type: none;
+    position: relative;
+    padding: 20px 5px 0 5px;
+    transition: all 0.5s;
+}
+
+/* Rysowanie linii łączących (::before, ::after) */
+.tree li::before,
+.tree li::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 50%;
+    border-top: 2px solid #ccc;
+    width: 50%;
+    height: 20px;
+}
+
+.tree li::after {
+    right: auto;
+    left: 50%;
+    border-left: 2px solid #ccc;
+}
+
+.tree li:only-child::after,
+.tree li:only-child::before {
+    display: none;
+}
+
+.tree li:only-child {
+    padding-top: 0;
+}
+
+.tree li:first-child::before,
+.tree li:last-child::after {
+    border: 0 none;
+}
+
+.tree li:last-child::before {
+    border-right: 2px solid #ccc;
+    border-radius: 0 5px 0 0;
+}
+
+.tree li:first-child::after {
+    border-radius: 5px 0 0 0;
+}
+
+.tree ul ul::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    border-left: 2px solid #ccc;
+    width: 0;
+    height: 20px;
+}
+
+/* Wygląd kółka węzła */
+.tree .node-circle {
+    display: inline-block;
+    width: 45px;
+    height: 45px;
+    line-height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    background: white;
+    color: var(--text-main);
+    font-weight: bold;
+    text-decoration: none;
+    position: relative;
+    z-index: 10;
+}
+
+.tree .node-circle.active {
+    background-color: #ffedd5;
+    border-color: #f97316;
+    color: #c2410c;
+    transform: scale(1.15);
+    box-shadow: 0 0 15px rgba(249, 115, 22, 0.5);
+    z-index: 20; /* Żeby był nad innymi */
+}
+
+/* Węzeł nowo wstawiony (Zielony) */
+.tree .node-circle.new-node {
+    background-color: var(--primary);
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(40, 120, 14, 0.4);
+}

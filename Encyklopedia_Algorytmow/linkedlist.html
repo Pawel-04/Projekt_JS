@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista Wiązana</title>
+    <meta name="description"
+        content="Szczegółowy opis i wizualizacja struktury danych Lista Wiązana (Linked List). Poznaj jej działanie i złożoność.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <input type="checkbox" id="sidebar-toggle" class="nav-toggle">
+    <label for="sidebar-toggle" class="nav-toggle-label"><span></span></label>
+    <!-- nawigacja -->
+    <div class="layout-wrapper">
+        <aside class="sidebar">
+            <div class="logo-small">Encyklopedia<br>Algorytmów</div>
+            <ul>
+                <li class="category-header">Menu Główne</li>
+                <li><a href="index.html">Start</a></li>
+
+                <li class="category-header">Algorytmy</li>
+                <li><a href="mergesort.html">Merge Sort</a></li>
+
+                <li class="category-header">Struktury Danych</li>
+                <li><a href="linkedlist.html" class="active-link">Lista Wiązana</a></li>
+                <li><a href="binarytree.html">Drzewo Binarne</a></li>
+            </ul>
+        </aside>
+
+        <main class="content-area">
+            <header>
+                <h1>Lista Wiązana</h1>
+                <p class="subtitle">Struktura liniowa oparta na węzłach i wskaźnikach</p>
+            </header>
+
+            <!-- blok teoretyczny -->
+            <section class="theory-block">
+                <h2>Budowa i Działanie</h2>
+                <ul class="theory-list">
+                    <li>
+                        <strong>Budowa Węzła (Node):</strong> Podstawowym elementem budulcowym listy jest tzw. węzeł.
+                        Każdy węzeł składa się z dwóch sekcji:
+                        <ul>
+                            <li><strong>Danych</strong> &mdash; czyli wartości, którą przechowujemy (np. liczba, znak,
+                                obiekt).</li>
+                            <li><strong>Wskaźnika (Link/Pointer)</strong> &mdash; referencji, która wskazuje adres kolejnego
+                                węzła w sekwencji.</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>Zarządzanie Pamięcią:</strong> Dzięki swojej specyficznej budowie, listy wiązane
+                        pozwalają na znacznie bardziej efektywne wstawianie i usuwanie elementów w porównaniu do tablic
+                        (nie trzeba przesuwać wszystkich pozostałych elementów w pamięci).
+                    </li>
+                    <li>
+                        <strong>Nawigacja:</strong> Dostęp do listy uzyskujemy poprzez pierwszy węzeł, zwany głową
+                        (head). Aby odczytać listę, "wędrujemy" od głowy do kolejnych węzłów, podążając za wskaźnikami.
+                    </li>
+                </ul>
+            </section>
+
+            <section>
+                <!-- tabela opisująca złożoność obliczeniową -->
+                <h2>Złożoność</h2>
+                <table class="styled-table">
+                    <tr>
+                        <th>Operacja</th>
+                        <th>Złożoność</th>
+                    </tr>
+                    <tr>
+                        <td>Dostęp</td>
+                        <td><span class="math">O(n)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Wstawianie/Usuwanie (pierwszego)</td>
+                        <td><span class="math">O(1)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Wstawianie/Usuwanie (ostatniego)</td>
+                        <td><span class="math">O(n)</span></td>
+                    </tr>
+                </table>
+            </section>
+
+            <section>
+                <h2>Wizualizacja Interaktywna</h2>
+                <p class="desc">Dodawaj i usuwaj elementy, aby zobaczyć jak zmieniają się wskaźniki.</p>
+
+                <div class="controls-panel">
+                    <input type="number" id="listValue" placeholder="Wartość" class="control-input">
+                    <button id="addHeadBtn" class="btn-primary">Dodaj na początku (Head)</button>
+                    <button id="addTailBtn" class="btn-secondary">Dodaj na końcu (Tail)</button>
+                    <button id="removeHeadBtn" class="btn-small">Usuń pierwszy</button>
+                </div>
+
+                <div id="list-container" class="scroll-container dynamic-list">
+                    <div class="message">Lista jest pusta. Dodaj element!</div>
+                </div>
+            </section>
+
+            <script src="js/linkedlist_wiz.js" defer></script>
+        </main>
+    </div>
+</body>
+
+</html>

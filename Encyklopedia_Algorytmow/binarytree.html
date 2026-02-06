@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drzewo Binarne</title>
+    <meta name="description" content="Wizualizacja i opis Drzewa Binarnego Poszukiwań (BST).">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <input type="checkbox" id="sidebar-toggle" class="nav-toggle" aria-label="Otwórz menu boczne">
+    <label for="sidebar-toggle" class="nav-toggle-label">
+        <span></span>
+    </label>
+
+    <div class="layout-wrapper">
+
+        <!-- nawigacja -->
+        <aside class="sidebar">
+            <div class="logo-small">Encyklopedia<br>Algorytmów</div>
+            <ul>
+                <li class="category-header">Menu Główne</li>
+                <li><a href="index.html">Start</a></li>
+
+                <li class="category-header">Algorytmy</li>
+                <li><a href="mergesort.html">Merge Sort</a></li>
+
+                <li class="category-header">Struktury Danych</li>
+                <li><a href="linkedlist.html">Lista Wiązana</a></li>
+                <li><a href="binarytree.html" class="active-link">Drzewo Binarne</a></li>
+            </ul>
+        </aside>
+
+        <main class="content-area">
+            <header>
+                <h1>Drzewo Binarne (BST)</h1>
+                <p class="subtitle">Binary Search Tree</p>
+            </header>
+
+            <!-- w bloku teoretycznym opisuje zasady działania danego algorytmu -->
+            <section class="theory-block">
+                <h2>Na czym polega działanie algorytmu?</h2>
+                <ul class="theory-list">
+                    <li>
+                        <strong>Definicja:</strong> Drzewo przeszukiwań binarnych (ang. Binary Search Tree)
+                        to hierarchiczna struktura danych będąca szczególnym przypadkiem drzewa binarnego.
+                        Jej organizacja pozwala na bardzo szybkie odnajdywanie, wstawianie i usuwanie elementów.
+                    </li>
+                    <li>
+                        <strong>Własność BST:</strong> Zasada działania opiera się na ścisłych regułach,
+                        które musi spełniać każdy węzeł w drzewie:
+                        <ul>
+                            <li><strong>Unikalność</strong> &mdash; Każdy węzeł przechowuje unikalny klucz (wartość).
+                            </li>
+                            <li><strong>Lewe Poddrzewo</strong> &mdash; Wszystkie węzły w lewym poddrzewie mają
+                                wartości ściśle mniejsze od węzła-rodzica.</li>
+                            <li><strong>Prawe Poddrzewo</strong> &mdash; Wszystkie węzły w prawym poddrzewie mają
+                                wartości ściśle większe od węzła-rodzica.</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>Nawigacja:</strong> Ta rekurencyjna zależność sprawia, że w każdym punkcie
+                        drzewa wiemy, w którą stronę iść. Działa to podobnie jak szukanie numeru w książce
+                        telefonicznej lub algorytm przeszukiwania połówkowego (binary search).
+                    </li>
+                </ul>
+            </section>
+
+            <!-- sekcja prezentująca złożoność obliczeniową algorytmu -->
+            <section>
+                <h2>Złożoność (Średnia)</h2>
+                <table class="styled-table">
+                    <tr>
+                        <th>Operacja</th>
+                        <th>Złożoność</th>
+                    </tr>
+                    <tr>
+                        <td>Szukanie</td>
+                        <td><span class="math">O(log n)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Wstawianie</td>
+                        <td><span class="math">O(log n)</span></td>
+                    </tr>
+                </table>
+            </section>
+
+            <section>
+                <h2>Wizualizacja Interaktywna</h2>
+                <p class="desc">Algorytm pokaże krok po kroku, jak szuka miejsca dla nowej liczby.</p>
+
+                <div class="controls-panel">
+                    <input type="number" id="bstInput" placeholder="Liczba" class="control-input">
+                    <button id="addBtn" class="btn-primary">Dodaj</button>
+                    <button id="resetBtn" class="btn-secondary">Reset</button>
+                </div>
+
+                <div id="animControls" class="animation-controls hidden">
+                    <div class="buttons-row">
+                        <button id="prevStep" class="btn-small" disabled>&lt; Cofnij</button>
+                        <button id="nextStep" class="btn-small">Dalej &gt;</button>
+                    </div>
+                    <div id="stepInfo" class="step-text">Oczekiwanie...</div>
+                </div>
+
+                <div id="tree-container">
+                    <div class="message">Drzewo puste.</div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="js/bst_wiz.js" defer></script>
+</body>
+
+</html>

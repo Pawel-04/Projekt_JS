@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Wizualizacja algorytmu Merge Sort (Sortowanie przez scalanie). 
+    Zobacz schemat działania, złożoność obliczeniową i opis metody Dziel i Zwyciężaj.">
+    <title>Merge Sort</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <input type="checkbox" id="sidebar-toggle" class="nav-toggle" aria-label="Otwórz menu boczne">
+    <label for="sidebar-toggle" class="nav-toggle-label">
+        <span></span>
+    </label>
+
+    <div class="layout-wrapper">
+        <!-- nawigacja -->
+        <aside class="sidebar">
+            <div class="logo-small">Encyklopedia<br>Algorytmów</div>
+            <ul>
+                <li class="category-header">Menu Główne</li>
+                <li><a href="index.html">Start</a></li>
+
+                <li class="category-header">Algorytmy</li>
+                <li><a href="mergesort.html" class="active-link">Merge Sort</a></li>
+
+                <li class="category-header">Struktury Danych</li>
+                <li><a href="linkedlist.html">Lista Wiązana</a></li>
+                <li><a href="binarytree.html">Drzewo Binarne</a></li>
+            </ul>
+        </aside>
+
+        <main class="content-area">
+            <header>
+                <h1>Merge Sort</h1>
+                <p class="subtitle">Sortowanie przez scalanie (Dziel i Zwyciężaj)</p>
+            </header>
+
+            <!-- blok teoretyczny, opis algorytmu -->
+            <section class="theory-block">
+                <h2>Jak to działa?</h2>
+                <ol class="theory-list">
+                    <li>
+                        <strong>Podziel:</strong> Rekurencyjny podział listy lub tablicy na dwie połowy, do momentu, gdy
+                        nie będzie już możliwości dalszego podziału.
+                    </li>
+                    <li>
+                        <strong>Zwyciężaj:</strong> Każda podtablica jest sortowana indywidualnie za pomocą
+                        algorytmu sortowania przez scalanie.
+                    </li>
+                    <li>
+                        <strong>Scal:</strong> Posortowane podtablice są ponownie scalane w kolejności sortowania.
+                        Proces ten jest kontynuowany, aż wszystkie elementy z obu podtablic zostaną scalone.
+                    </li>
+                </ol>
+            </section>
+
+            <!-- tabela złożoności obliczeniowej algorytmu -->
+            <section>
+                <h2>Złożoność</h2>
+                <table class="styled-table">
+                    <tr>
+                        <th>Typ</th>
+                        <th>Złożoność</th>
+                    </tr>
+                    <tr>
+                        <td>Czas</td>
+                        <td><span class="math">O(n log n)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Pamięć</td>
+                        <td><span class="math">O(n)</span></td>
+                    </tr>
+                </table>
+            </section>
+
+            
+            <section>
+                <h2>Wizualizacja Interaktywna</h2>
+                <p class="desc">Wpisz liczby, aby zobaczyć animację dzielenia i scalania (Merge Sort).</p>
+
+                <div class="controls-panel">
+                    <input type="text" id="mergeInput" placeholder="Np. 8, 3, 5, 1" class="control-input"
+                        style="width: 200px;">
+                    <button id="runMergeBtn" class="btn-primary">Generuj</button>
+                    <button id="resetMergeBtn" class="btn-secondary">Reset</button>
+                </div>
+
+                <div id="animControls" class="animation-controls hidden">
+                    <div class="buttons-row">
+                        <button id="prevStep" class="btn-small" disabled>&lt; Cofnij</button>
+                        <button id="nextStep" class="btn-small">Dalej &gt;</button>
+                    </div>
+
+                    <div id="stepInfo" class="step-text">Oczekiwanie na start...</div>
+                </div>
+
+                <div id="merge-container" class="tree-diagram">
+                    <div class="message">Wprowadź dane i kliknij Generuj.</div>
+                </div>
+            </section>
+
+            <script src="js/mergesort_wiz.js" defer></script>
+        </main>
+    </div>
+</body>
+
+</html>

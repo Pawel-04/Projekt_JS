@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Interaktywna encyklopedia algorytmów i struktur danych. Wizualizacje Merge Sort, Listy Wiązanej i Drzewa Binarnego.">
+    <title>Encyklopedia Algorytmów</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <input type="checkbox" id="sidebar-toggle" class="nav-toggle" aria-label="Otwórz menu nawigacji">
+    <label for="sidebar-toggle" class="nav-toggle-label">
+        <span aria-hidden="true"></span>
+    </label>
+
+    <div class="layout-wrapper">
+
+        <!-- menu boczne -->
+        <aside class="sidebar">
+            <div class="logo-small">Encyklopedia<br>Algorytmów</div>
+            <ul>
+                <li class="category-header">Menu Główne</li>
+                <li><a href="index.html" class="active-link">Start</a></li>
+
+                <li class="category-header">Algorytmy</li>
+                <li><a href="mergesort.html">Merge Sort</a></li>
+
+                <li class="category-header">Struktury Danych</li>
+                <li><a href="linkedlist.html">Lista Wiązana</a></li>
+                <li><a href="binarytree.html">Drzewo Binarne</a></li>
+            </ul>
+        </aside>
+
+        <main class="content-area">
+            <header>
+                <h1 id="start">Zrozum Algorytmy<br>Dzięki Wizualizacjom</h1>
+                <p class="subtitle">Wybierz temat, aby zobaczyć wizualizację i opis działania.</p>
+            </header>
+
+            <!-- karty przekierowujące do poszczególnych algorytmów -->
+            <h2 class="category-title">Algorytmy Sortowania</h2>
+            <div class="grid-container">
+                <a href="mergesort.html" class="card">
+                    <div class="card-icon" aria-hidden="true">&#129513;</div>
+                    <h3>Merge Sort</h3>
+                    <p>Sortowanie przez scalanie. Złożoność O(n log n).</p>
+                </a>
+
+                <div class="card disabled">
+                    <div class="card-icon" aria-hidden="true">&#9889;</div>
+                    <h3>Quick Sort</h3>
+                    <p>Szybkie sortowanie z wyborem pivota.</p>
+                </div>
+                <div class="card disabled">
+                    <div class="card-icon" aria-hidden="true">&#128202;</div>
+                    <h3>Bubble Sort</h3>
+                    <p>Proste sortowanie bąbelkowe.</p>
+                </div>
+            </div>
+
+            <h2 class="category-title">Struktury Danych</h2>
+            <div class="grid-container">
+                <a href="linkedlist.html" class="card">
+                    <div class="card-icon" aria-hidden="true">&#9939;</div>
+                    <h3>Lista Wiązana</h3>
+                    <p>Węzły połączone wskaźnikami.</p>
+                </a>
+                <a href="binarytree.html" class="card">
+                    <div class="card-icon" aria-hidden="true">&#127794;</div>
+                    <h3>Drzewo Binarne</h3>
+                    <p>Hierarchiczna struktura BST.</p>
+                </a>
+
+                <div class="card disabled">
+                    <div class="card-icon" aria-hidden="true">&#129520;</div>
+                    <h3>Grafy</h3>
+                    <p>Wierzchołki i krawędzie. BFS i DFS.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
